@@ -60,3 +60,9 @@ fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
+
+# Claude Code (local agent state, not for git)
+.claude/
+
+# Local overrides (personal preferences)
+CLAUDE.local.md
