@@ -3,7 +3,7 @@
 // This file is scaffolding for the planned Phase 4 Benchmark feature.
 // Currently no callers — will be wired into handlers once the
 // benchmark reporting system is implemented.
-// See README Roadmap: “Benchmark 报告（云端 API vs MacoreCLI 本地 NPU 对比）”
+// See README Roadmap: “Benchmark report (Cloud API vs MacoreCLI local NPU comparison)”
 
 /// Tracks operation metrics: latency, success/failure counts.
 /// Thread-safe via actor isolation.

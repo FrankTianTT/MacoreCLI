@@ -5,7 +5,7 @@ import Foundation
 // This file is scaffolding for the planned Phase 4 concurrency control feature.
 // Currently no callers — will be wired once the AppConfig / MACORE_MAX_CONCURRENCY
 // env var system is implemented. Has full test coverage via TaskSchedulerTests.
-// See README: “MACORE_MAX_CONCURRENCY”（环境变量驱动的应用配置）
+// See README: “MACORE_MAX_CONCURRENCY” (environment variable-driven app configuration)
 
 /// Concurrent task scheduler using Swift Concurrency TaskGroup.
 /// Batches operations to limit in-flight tasks to maxConcurrency (batch-and-wait).
