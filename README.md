@@ -1,8 +1,10 @@
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 # 🚀 MacoreCLI
 
-> **macOS 端侧原生智能加速引擎**
+> **macOS On-Device Native AI Acceleration Engine**
 >
-> 将 macOS 系统原生的 AI/ML 能力（Vision OCR、语音识别合成、端侧 Embedding、屏幕捕获）封装为零依赖的 Swift CLI 工具链，让云端大模型 Agent 零成本调用本地 NPU 算力。
+> Wraps macOS native AI/ML capabilities (Vision OCR, speech recognition & synthesis, on-device embedding, screen capture) into a zero-dependency Swift CLI toolchain — enabling cloud-based LLM agents to leverage local NPU compute at zero token cost.
 
 [![Swift](https://img.shields.io/badge/swift-6.0-orange)](https://swift.org)
 [![macOS](https://img.shields.io/badge/macOS-15%2B-blue)](https://apple.com/macos)
@@ -10,54 +12,54 @@
 
 ---
 
-## AI Agent 集成
+## AI Agent Integration
 
-MacoreCLI 提供标准化的 **Agent Skills** 支持，让 AI 编程助手（Claude Code、Cursor、Codex 等）自动学会如何使用本工具。
+MacoreCLI provides standardized **Agent Skills** support, enabling AI coding assistants (Claude Code, Cursor, Codex, etc.) to automatically learn how to use this tool.
 
 ```bash
-# 一键安装 AI Agent 技能
+# One-click AI Agent skill installation
 npx skills add frank/MacoreCLI
 ```
 
-安装后，AI Agent 会在需要屏幕感知、图像分析、语音转录或本地搜索时自动加载 MacoreCLI 技能，无需手工配置。
+Once installed, AI agents automatically load the MacoreCLI skill when tasks involve screen perception, image analysis, speech transcription, or local search — no manual configuration required.
 
-| Agent | 安装路径 | 调用方式 |
-|-------|---------|---------|
-| **Claude Code** | `.claude/skills/macore/SKILL.md` | `/macore` 或自动匹配触发 |
-| **Cursor** | `.agents/skills/macore/SKILL.md` | 自动匹配触发 |
-| **Codex** | `.codex/skills/macore/SKILL.md` | 自动匹配触发 |
-| **其他 60+ Agent** | `.agents/skills/macore/SKILL.md` | 自动匹配触发 |
+| Agent | Install Path | Invocation |
+|-------|-------------|------------|
+| **Claude Code** | `.claude/skills/macore/SKILL.md` | `/macore` or auto-trigger |
+| **Cursor** | `.agents/skills/macore/SKILL.md` | Auto-trigger |
+| **Codex** | `.codex/skills/macore/SKILL.md` | Auto-trigger |
+| **60+ Other Agents** | `.agents/skills/macore/SKILL.md` | Auto-trigger |
 
-> 技能采用**渐进式披露**机制 —— 仅 ~50 tokens 的元数据常驻上下文，完整命令参考在匹配到相关任务时才加载，不污染上下文窗口。
+> Skills use **progressive disclosure** — only ~50 tokens of metadata stay in context; the full command reference loads only when a matching task is detected, keeping the context window clean.
 
-详见 [`skills/macore/SKILL.md`](./skills/macore/SKILL.md)。
-
----
-
-## 核心价值
-
-| 痛点 | 现状（云端方案） | MacoreCLI 方案 |
-|------|-----------------|---------------|
-| **屏幕感知** | 截图→上传云端 VLM→消耗大量 Token | 本地 OCR + 语义树，零 Token 返回结构化 JSON |
-| **语音输入** | 云端 STT API 调用（延迟 + 隐私风险） | 系统原生 `SFSpeechRecognizer`，端侧离线识别 |
-| **文本理解** | 海量日志丢给大模型，撑爆上下文窗口 | 本地 Embedding 聚类去重，只传核心信息 |
-| **图片批处理** | 逐张上传云端 Vision API | 本地 Vision 框架并发处理，NPU 加速 |
-| **环境依赖** | Python/Node.js/pip install 地狱 | 纯 Swift 6 静态编译，单一二进制，`brew install` 即用 |
-
-**北极星指标**: 从截图到结构化 UI 语义树，延迟 <100ms，零 Token 消耗，零网络依赖。
+See [`skills/macore/SKILL.md`](./skills/macore/SKILL.md) for details.
 
 ---
 
-## 快速开始
+## Core Value
 
-### 前置条件
+| Pain Point | Status Quo (Cloud) | MacoreCLI Solution |
+|------------|-------------------|-------------------|
+| **Screen Perception** | Screenshot → upload to cloud VLM → massive token cost | Local OCR + semantic tree, returns structured JSON at zero tokens |
+| **Voice Input** | Cloud STT API (latency + privacy risk) | System-native `SFSpeechRecognizer`, on-device offline recognition |
+| **Text Understanding** | Dump massive logs into LLM, blow up context window | Local embedding clustering & dedup, only core info sent |
+| **Batch Image Processing** | Upload each image to cloud Vision API | Local Vision framework concurrency, NPU-accelerated |
+| **Environment Setup** | Python/Node.js/pip install hell | Pure Swift 6 static compilation, single binary, `brew install` |
+
+**North Star**: Screenshot → structured UI semantic tree in <100ms, zero token cost, zero network dependency.
+
+---
+
+## Quick Start
+
+### Prerequisites
 
 - macOS 15 Sequoia+
 - Apple Silicon (M1+)
 - Xcode 26.0+ / Swift 6.0
-- 屏幕录制权限（用于 `grab` / `screen-tree` 命令）
+- Screen Recording permission (for `grab` / `screen-tree`)
 
-### 编译
+### Build
 
 ```bash
 git clone https://github.com/frank/MacoreCLI.git
@@ -65,83 +67,83 @@ cd MacoreCLI
 swift build --configuration release
 ```
 
-编译产物位于 `.build/release/macore`，单一静态二进制文件，大小约 5-10MB，零外部依赖。
+Output at `.build/release/macore` — a single static binary, ~5-10MB, zero external dependencies.
 
-### 权限配置
+### Permissions
 
-在使用截图相关命令前，需要在 **系统设置 > 隐私与安全性 > 屏幕录制** 中授权终端应用。
+Before using screen capture commands, grant **Screen Recording** permission in **System Settings > Privacy & Security** for your terminal application.
 
 ---
 
-## 架构概览
+## Architecture at a Glance
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│            大模型 Agent（Claude Code / Cursor）                 │
-│            通过 CLI 管道 或 MCP Stdio 调用                      │
+│            LLM Agents (Claude Code / Cursor)                   │
+│            via CLI pipes or MCP stdio                          │
 └───────────────────────┬──────────────────────────────────────┘
                         │
 ┌───────────────────────┼──────────────────────────────────────┐
-│          【Layer 1: Interface 接口层】MacoreCLI                 │
-│           ArgumentParser CLI + MCP JSON-RPC stdio                │
+│          【Layer 1: Interface】MacoreCLI                        │
+│           ArgumentParser CLI + MCP JSON-RPC stdio              │
 └───────────────────────┼──────────────────────────────────────┘
                         │
 ┌───────────────────────┼──────────────────────────────────────┐
-│          【Layer 2: Domain 领域层】MacoreCore                   │
+│          【Layer 2: Domain】MacoreCore                          │
 │           Handlers + Domain Logic + Models + Protocols         │
-│           纯业务逻辑，零系统框架依赖                                │
+│           Pure business logic, zero framework dependencies     │
 └───────────────────────┼──────────────────────────────────────┘
-                        │ (依赖反转)
+                        │ (dependency inversion)
 ┌───────────────────────┼──────────────────────────────────────┐
-│          【Layer 3: Adapter 适配层】MacoreServices              │
-│           Vision / Speech / NLP Apple 框架封装                   │
+│          【Layer 3: Adapter】MacoreServices                     │
+│           Vision / Speech / NLP Apple framework wrappers       │
 └───────────────────────┼──────────────────────────────────────┘
                         │
 ┌───────────────────────┼──────────────────────────────────────┐
-│          【Layer 4: Foundation 基础设施层】MacoreFoundation      │
-│           DI / Formatting / Logging / Concurrency / Config      │
+│          【Layer 4: Foundation】MacoreFoundation                 │
+│           DI / Formatting / Logging / Concurrency / Config     │
 └──────────────────────────────────────────────────────────────┘
 ```
 
-**严格单向依赖**: Interface → Domain ← Adapter，所有层依赖 Foundation。
+**Strict unidirectional dependency**: Interface → Domain ← Adapter, all layers depend on Foundation.
 
-> 完整架构设计、SOLID 原则应用、设计模式详解、项目结构树 → **[架构文档](docs/ARCHITECTURE.md)**
+> Full architecture: SOLID principles, design patterns, project structure tree → **[Architecture Docs](docs/ARCHITECTURE.md)**
 
 ---
 
-## 命令概览
+## Command Overview
 
-| 模块 | 命令 | 功能 | 硬件加速 |
-|------|------|------|---------|
-| **Vision** | `grab` | 屏幕截图（全屏/窗口） | GPU |
-| | `ocr` | 图片 OCR 文本提取 | ✅ ANE |
-| | `screen-tree` | 屏幕语义 UI 树 | ✅ ANE |
-| | `detect-faces` | 人脸检测 + 特征点 | ✅ ANE |
-| | `detect-qr` | 二维码/条码识别 | ✅ ANE |
-| | `segment` | 人像分割 | ✅ ANE |
-| **Speech** | `stt` | 端侧离线语音识别 | CPU |
-| | `tts` | 文字转语音 | CPU |
-| **NLP** | `embed` | 文本向量化 | CPU |
-| | `tokenize` | 多粒度分词 | CPU |
-| | `lang` | 语言检测 | CPU |
-| | `ner` | 命名实体识别 | CPU |
-| **RAG** | `rag index/search/cluster` | 本地语义检索 | CPU |
+| Module | Command | Function | Hardware |
+|--------|---------|----------|----------|
+| **Vision** | `grab` | Screen capture (full/window) | GPU |
+| | `ocr` | Image OCR text extraction | ✅ ANE |
+| | `screen-tree` | Semantic UI tree from screen | ✅ ANE |
+| | `detect-faces` | Face detection + landmarks | ✅ ANE |
+| | `detect-qr` | QR/barcode recognition | ✅ ANE |
+| | `segment` | Person segmentation | ✅ ANE |
+| **Speech** | `stt` | On-device offline STT | CPU |
+| | `tts` | Text-to-speech synthesis | CPU |
+| **NLP** | `embed` | Text vectorization | CPU |
+| | `tokenize` | Multi-granularity tokenization | CPU |
+| | `lang` | Language detection | CPU |
+| | `ner` | Named entity recognition | CPU |
+| **RAG** | `rag index/search/cluster` | Local semantic retrieval | CPU |
 
-所有命令输出统一的 `CommandResult<T>` JSON 格式。
+All commands output a unified `CommandResult<T>` JSON envelope.
 
-> 完整命令用法、参数说明、输出格式示例 → **[命令参考](docs/COMMANDS.md)**
+> Full command reference: usage, options, output formats, processing flows → **[Command Reference](docs/COMMANDS.md)**
 
 ---
 
 ## MCP Server
 
-启动 JSON-RPC 2.0 stdio 协议服务器，注册 **15 个 MCP Tool**，对应所有 CLI 子命令：
+Starts a JSON-RPC 2.0 stdio protocol server with **15 MCP Tools** mapped to all CLI subcommands:
 
 ```bash
 macore mcp
 ```
 
-Claude Code 配置示例（`~/.claude/claude_desktop_config.json`）：
+Claude Code config example (`~/.claude/claude_desktop_config.json`):
 
 ```json
 {
@@ -156,22 +158,22 @@ Claude Code 配置示例（`~/.claude/claude_desktop_config.json`）：
 
 ---
 
-## 测试
+## Tests
 
 ```bash
-swift test --parallel                    # 运行全部 69 个测试
-swift test --filter <Suite>              # 运行指定 Suite
+swift test --parallel                    # Run all 69 tests
+swift test --filter <Suite>              # Run a specific suite
 swift test --parallel --enable-code-coverage
 ```
 
-| 模块 | 测试数 | 覆盖范围 |
-|------|--------|---------|
+| Module | Tests | Coverage |
+|--------|-------|----------|
 | MacoreFoundation | 16 | CommandResult, DI, OutputFormatter, Scheduler, Metrics |
 | MacoreCore (Domain) | 29 | CosineSimilarity, Retriever, Clusterer, ScreenTree, PatternMatch |
 | MacoreCore (Handlers) | 9 | STT/TTS/Embedding/NLP |
-| MacoreMCP | 13 | JSONRPC 编解码 |
-| MacoreServices + CLI | 2 | 桩测试 |
-| **合计** | **69** | **全部通过** |
+| MacoreMCP | 13 | JSONRPC encoding/decoding |
+| MacoreServices + CLI | 2 | Smoke tests |
+| **Total** | **69** | **All passing** |
 
 ---
 
@@ -179,71 +181,71 @@ swift test --parallel --enable-code-coverage
 
 ### ✅ Completed
 
-- [x] Swift 6 项目脚手架 + CI + 四层架构
-- [x] `grab` — ScreenCaptureKit 截图
-- [x] `ocr` — Vision OCR 文本提取（NPU 加速）
-- [x] `screen-tree` — UI 语义树引擎
-- [x] `detect-faces` / `detect-qr` / `segment` — Vision 全能力
-- [x] `stt` / `tts` — 端侧语音链路
-- [x] `embed` / `tokenize` / `lang` / `ner` — NLP 全能力
-- [x] `rag index` / `rag search` / `rag cluster` — 端侧 RAG
-- [x] MCP Server — JSON-RPC 2.0 stdio（15 个 Tool）
-- [x] Agent Skills — `npx skills add frank/MacoreCLI` 一键安装
-- [x] AGENTS.md — 60+ AI Agent 通用指令文件
-- [x] Release CI/CD — GitHub Actions 自动构建 + 发布
+- [x] Swift 6 project scaffold + CI + 4-layer architecture
+- [x] `grab` — ScreenCaptureKit screen capture
+- [x] `ocr` — Vision OCR text extraction (NPU-accelerated)
+- [x] `screen-tree` — UI semantic tree engine
+- [x] `detect-faces` / `detect-qr` / `segment` — Full Vision capabilities
+- [x] `stt` / `tts` — On-device speech pipeline
+- [x] `embed` / `tokenize` / `lang` / `ner` — Full NLP capabilities
+- [x] `rag index` / `rag search` / `rag cluster` — On-device RAG
+- [x] MCP Server — JSON-RPC 2.0 stdio (15 tools)
+- [x] Agent Skills — `npx skills add frank/MacoreCLI` one-click install
+- [x] AGENTS.md — 60+ AI agent universal instruction file
+- [x] Release CI/CD — GitHub Actions auto build + publish
 
 ### 🔲 Future Work
 
 - [ ] Homebrew Tap (`brew install frank/macore/macore`)
-- [ ] 代码签名 + 公证（避免 macOS Gatekeeper 拦截）
-- [ ] `grab --stream` — SCStream 实时屏幕流
-- [ ] `screen-tree --watch` — 持续屏幕变化监听
-- [ ] RAG 向量持久化（当前进程内纯内存存储）
-- [ ] `NLContextualEmbedding`（macOS 14+）精确 RAG 匹配
-- [ ] 文档智能切片（512 char chunks + overlap）
-- [ ] Benchmark 报告（云端 API vs MacoreCLI 本地 NPU 对比）
-- [ ] 集成测试 + E2E 测试 + 快照测试补充
+- [ ] Code signing + notarization (avoid macOS Gatekeeper warnings)
+- [ ] `grab --stream` — SCStream real-time screen streaming
+- [ ] `screen-tree --watch` — continuous screen change monitoring
+- [ ] RAG vector persistence (currently in-memory only)
+- [ ] `NLContextualEmbedding` (macOS 14+) for precise RAG matching
+- [ ] Smart document chunking (512 char chunks + overlap)
+- [ ] Benchmark report (Cloud API vs MacoreCLI local NPU comparison)
+- [ ] Integration tests + E2E tests + snapshot tests
 
 ---
 
-## 技术栈
+## Tech Stack
 
-| 组件 | 技术 |
-|------|------|
-| 语言 | Swift 6（Complete Concurrency Checking） |
-| 构建系统 | Swift Package Manager |
-| CLI 框架 | [swift-argument-parser](https://github.com/apple/swift-argument-parser) 1.5.0 |
-| 测试框架 | [swift-testing](https://github.com/apple/swift-testing) 0.99.0 |
-| 目标平台 | macOS 15 Sequoia+（Apple Silicon M1+） |
+| Component | Technology |
+|-----------|-----------|
+| Language | Swift 6 (Complete Concurrency Checking) |
+| Build System | Swift Package Manager |
+| CLI Framework | [swift-argument-parser](https://github.com/apple/swift-argument-parser) 1.5.0 |
+| Test Framework | [swift-testing](https://github.com/apple/swift-testing) 0.99.0 |
+| Target Platform | macOS 15 Sequoia+ (Apple Silicon M1+) |
 | CI | GitHub Actions (macos-15 runner) |
 
-**外部依赖**: 仅 2 个 Apple 官方包，零第三方依赖。
+**External dependencies**: Only 2 Apple official packages, zero third-party dependencies.
 
 ---
 
-## 竞品对比
+## Comparison
 
-| 工具 | 语言/运行时 | 本地感知 | MCP | 本地 AI | 包体积 |
-|------|------------|---------|-----|---------|--------|
-| **MacoreCLI** | Swift 6 原生 | ✅ OCR/STT/Embedding | ✅ 15 Tools | ✅ 全端侧 NPU | ~5MB |
-| OpenCLI | Node.js | ❌ (CDP 桥接) | ❌ | ❌ | ~50MB+ |
-| MiniMax CLI | Node.js | ❌ | ✅ SKILL.md | ❌ (云端 API) | ~30MB+ |
-| Goose CLI | Rust | ❌ (文件系统) | ✅ 原生 | ❌ | ~15MB |
+| Tool | Runtime | Local Perception | MCP | Local AI | Binary Size |
+|------|---------|-----------------|-----|----------|-------------|
+| **MacoreCLI** | Swift 6 native | ✅ OCR/STT/Embedding | ✅ 15 Tools | ✅ Full on-device NPU | ~5MB |
+| OpenCLI | Node.js | ❌ (CDP bridge) | ❌ | ❌ | ~50MB+ |
+| MiniMax CLI | Node.js | ❌ | ✅ SKILL.md | ❌ (Cloud API) | ~30MB+ |
+| Goose CLI | Rust | ❌ (Filesystem) | ✅ Native | ❌ | ~15MB |
 
 ---
 
-## 文档索引
+## Documentation
 
-| 文档 | 内容 |
-|------|------|
-| [架构文档](docs/ARCHITECTURE.md) | 四层架构详解、SOLID 原则、设计模式、项目结构、框架矩阵 |
-| [命令参考](docs/COMMANDS.md) | 完整 CLI 命令用法、参数说明、输出格式、MCP Tool 列表 |
-| [贡献指南](CONTRIBUTING.md) | 开发环境、打包发布、Release 流程、代码签名 |
-| [AGENTS.md](AGENTS.md) | AI Agent 通用指令（60+ 工具） |
-| [CLAUDE.md](CLAUDE.md) | Claude Code 开发约定 |
+| Document | Content |
+|----------|---------|
+| [Architecture](docs/ARCHITECTURE.md) | 4-layer architecture, SOLID principles, design patterns, project structure, framework matrix |
+| [Commands](docs/COMMANDS.md) | Full CLI command reference, options, output formats, MCP tool list |
+| [Contributing](CONTRIBUTING.md) | Dev setup, packaging, release process, code signing |
+| [AGENTS.md](AGENTS.md) | Universal AI agent instructions (60+ tools) |
+| [CLAUDE.md](CLAUDE.md) | Claude Code development conventions |
 
 ---
 
 ## License
 
-MIT License — 详见 [LICENSE](./LICENSE).
+MIT — see [LICENSE](./LICENSE).

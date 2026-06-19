@@ -449,11 +449,14 @@ See Apple's [Notarizing macOS software](https://developer.apple.com/documentatio
 
 | File | Purpose | Audience |
 |------|---------|----------|
-| `README.md` | Project overview, command reference, architecture | Humans |
+| `README.md` | Project overview, command reference, architecture (English) | Humans |
+| `README.zh-CN.md` | 项目概览、命令参考、架构说明（简体中文） | 中文用户 |
 | `AGENTS.md` | Universal agent instructions with `<available_skills>` block | AI agents (60+ tools) |
 | `CLAUDE.md` | Claude Code development conventions | Claude Code |
 | `skills/macore/SKILL.md` | Agent skill: on-demand command reference | AI agents (loaded when task matches) |
 | `CONTRIBUTING.md` | This file — packaging, release, development guide | Contributors |
+| `docs/ARCHITECTURE.md` | Detailed 4-layer architecture, SOLID principles, design patterns | Contributors |
+| `docs/COMMANDS.md` | Full CLI command reference with output formats | Contributors |
 | `.github/workflows/test.yml` | CI: build + test on push/PR | CI/CD |
 | `.github/workflows/release.yml` | CD: build binary + create GitHub Release | CI/CD |
 | `LICENSE` | MIT license | Legal |
